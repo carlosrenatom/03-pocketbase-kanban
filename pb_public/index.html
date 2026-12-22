@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban — Gestão de Tarefas em Equipe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Kanban</h1>
+    <p class="subtitle">Gestão de tarefas em equipe</p>
+    <div id="user-area" class="hidden">
+      <span id="user-name"></span>
+      <button id="logout-btn" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-section">
+      <h2>Entrar</h2>
+      <form id="login-form">
+        <label>E-mail <input type="email" name="identity" required autocomplete="email"></label>
+        <label>Senha <input type="password" name="password" required autocomplete="current-password"></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="login-error" class="error hidden"></p>
+
+      <h2>Criar conta</h2>
+      <form id="register-form">
+        <label>Nome <input type="text" name="name" required autocomplete="name"></label>
+        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+        <label>Senha <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+        <label>Confirmar senha <input type="password" name="passwordConfirm" required minlength="8" autocomplete="new-password"></label>
+        <button type="submit">Criar conta</button>
+      </form>
+      <p id="register-error" class="error hidden"></p>
+      <p class="hint">Dica: rode <code>node scripts/seed.mjs</code> para criar um usuário de demonstração com um projeto e tarefas de exemplo.</p>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="toolbar">
+        <div>
+          <label>Projeto
+            <select id="project-select"></select>
+          </label>
+          <label>Prioridade
+            <select id="priority-filter">
+              <option value="">Todas</option>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </label>
+        </div>
+        <span id="realtime-status" title="Atualização em tempo real">● tempo real</span>
+      </div>
+
+      <form id="project-form" class="inline-form">
+        <input type="text" name="name" placeholder="Nome do novo projeto" required maxlength="100">
+        <input type="text" name="description" placeholder="Descrição (opcional)" maxlength="1000">
+        <button type="submit">Criar projeto</button>
+      </form>
+
+      <form id="task-form" class="inline-form">
+        <input type="text" name="title" placeholder="Título da tarefa" required maxlength="200">
+        <input type="text" name="description" placeholder="Descrição (opcional)" maxlength="2000">
+        <select name="priority" required>
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta</option>
+        </select>
+        <input type="date" name="due_date" aria-label="Prazo">
+        <label class="checkbox"><input type="checkbox" name="assign_to_me" checked> Atribuir a mim</label>
+        <button type="submit">Adicionar tarefa</button>
+      </form>
+      <p id="task-error" class="error hidden"></p>
+
+      <div id="board">
+        <section class="column" data-status="a_fazer">
+          <h2>A fazer <span class="count" id="count-a_fazer">0</span></h2>
+          <div class="cards" id="cards-a_fazer"></div>
+        </section>
+        <section class="column" data-status="em_andamento">
+          <h2>Em andamento <span class="count" id="count-em_andamento">0</span></h2>
+          <div class="cards" id="cards-em_andamento"></div>
+        </section>
+        <section class="column" data-status="concluido">
+          <h2>Concluído <span class="count" id="count-concluido">0</span></h2>
+          <div class="cards" id="cards-concluido"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Backend PocketBase em um só binário — autenticação, SQLite e tempo real. Painel de administração em <a href="/_/">/_/</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Dados do PocketBase (banco local, criado ao rodar o servidor)
+pb_data/
+
+# Binário do PocketBase (baixe em https://pocketbase.io/ — não vai para o repositório)
+pocketbase
+pocketbase.exe
+*.zip
+
+# Ambiente e dependências
+.env
+node_modules/
+
+# Sistema
+.DS_Store

@@ -1,0 +1,1 @@
+{"description":"Kanban — Gestão de Tarefas em Equipe com PocketBase","engines":{"node":">=20"},"name":"kanban-pocketbase","scripts":{"seed":"node scripts/seed.mjs","start":"./pocketbase serve","test":"node scripts/test_api.mjs"},"type":"module","version":"1.0.0"}
