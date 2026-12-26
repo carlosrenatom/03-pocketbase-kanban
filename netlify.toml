@@ -1,0 +1,4 @@
+[build]
+  base = "web-demo"
+  publish = "."
+  command = "cp ../pb_public/app.js source.txt"
